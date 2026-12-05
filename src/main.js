@@ -65,6 +65,7 @@ const celebrationStage = $('celebrationStage');
 const envelopeStage = $('envelopeStage');
 const letterStage = $('letterStage');
 const letterCard = $('letterCard');
+const closeLetterButton = $('closeLetterButton');
 const audio = $('backgroundMusic');
 const musicControl = $('musicControl');
 const musicStatus = $('musicStatus');
@@ -157,6 +158,16 @@ async function requestMusicPlayback() {
   updateMusicButton();
 }
 
+function resumeMusicAfterGesture(event) {
+  if (event.target instanceof Element && event.target.closest('#musicControl')) return;
+  document.removeEventListener('pointerdown', resumeMusicAfterGesture);
+  document.removeEventListener('keydown', resumeMusicAfterGesture);
+  if (audio.paused) requestMusicPlayback();
+}
+
+document.addEventListener('pointerdown', resumeMusicAfterGesture);
+document.addEventListener('keydown', resumeMusicAfterGesture);
+
 musicControl.addEventListener('click', async () => {
   if (audio.paused) {
     try { await audio.play(); } catch { /* The browser will report playback state through the media events. */ }
@@ -175,6 +186,18 @@ $('envelopeButton').addEventListener('click', () => {
     letterStage.setAttribute('aria-hidden', 'false');
     letterCard.focus({ preventScroll: true });
   }, reducedMotion ? 40 : 700);
+});
+
+function closeLetter() {
+  letterStage.classList.remove('is-open', 'is-visible');
+  letterStage.setAttribute('aria-hidden', 'true');
+  envelopeStage.classList.remove('is-opening');
+  $('envelopeButton').focus({ preventScroll: true });
+}
+
+closeLetterButton.addEventListener('click', closeLetter);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && letterStage.classList.contains('is-open')) closeLetter();
 });
 
 function renderLetter() {

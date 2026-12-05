@@ -51,6 +51,7 @@
 
       <section class="letter-stage" id="letterStage" aria-hidden="true">
         <article class="letter-card" id="letterCard" tabindex="-1" aria-label="نامه">
+          <button class="letter-close" id="closeLetterButton" type="button" aria-label="بستن نامه">×</button>
           <div class="letter-rule" aria-hidden="true">✳</div>
           <div class="letter-copy" id="letterCopy"></div>
           <div class="letter-end" aria-hidden="true">♡</div>
@@ -62,7 +63,7 @@
         <span class="music-icon" aria-hidden="true">♫</span>
         <span id="musicStatus">پخش موسیقی</span>
       </button>
-      <audio id="backgroundMusic" preload="metadata" loop>
+      <audio id="backgroundMusic" preload="auto" autoplay loop>
       </audio>
       <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
     </main>

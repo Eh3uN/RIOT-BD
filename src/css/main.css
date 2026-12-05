@@ -17,3 +17,11 @@
 .letter-card::-webkit-scrollbar-thumb{border:2px solid #fffdf7;border-radius:99px;background:rgba(167,126,131,.58)}
 .letter-card::-webkit-scrollbar-thumb:hover{background:#a77e83}
 @media(max-width:520px){.letter-stage{align-items:center;padding:.75rem}.letter-card{max-height:calc(100svh - 1.5rem)}}
+.envelope-letter{overflow:hidden}
+.envelope-letter::before{content:"";position:absolute;inset:30% 14% 12%;background:repeating-linear-gradient(to bottom,transparent 0,transparent 13px,rgba(167,126,131,.2) 13px,rgba(167,126,131,.2) 14px)}
+.envelope-letter::after{content:"\2661";position:absolute;top:12%;right:14%;color:#c9979b;font:1.2rem var(--serif)}
+.envelope-stage.is-opening .envelope-letter{z-index:5}
+.envelope-stage.is-opening .envelope-flap{z-index:2}
+.letter-close{position:absolute;z-index:2;top:.85rem;right:.85rem;display:grid;width:2.35rem;aspect-ratio:1;place-items:center;border:1px solid rgba(167,126,131,.32);border-radius:50%;background:rgba(234,207,208,.24);color:#805c61;font:1.5rem/1 var(--sans);cursor:pointer;transition:background .2s ease,transform .2s ease}
+.letter-close:hover{transform:rotate(90deg);background:rgba(234,207,208,.55)}
+.letter-close:focus-visible{outline:2px solid #a77e83;outline-offset:3px}
