@@ -1,13 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  <div class="w-52 h-52 bg-amber-800">
-    <p class="text-amber-400">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Tenetur cumque voluptates eveniet dolorum quam eum illum quasi tempore minima mollitia aliquid exercitationem, velit magni quo esse doloremque rerum aliquam dignissimos rem id repudiandae quibusdam consectetur dolores quidem. Sint architecto, a odio culpa repellat, veniam exercitationem ad rerum perferendis tempore totam, iure alias mollitia earum dolorum ex. Sit, dolores molestiae. Eveniet, voluptate ullam quaerat, fugit odio, tenetur aspernatur voluptas labore sequi fugiat et! Nemo quia accusamus error nostrum quidem quae sint sapiente quisquam, corrupti nobis minima. Corporis aperiam saepe assumenda, sapiente ad numquam totam illum, dolore laudantium sint unde rem obcaecati.</p>
-  </div>
-</body>
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffdf7" />
+    <meta name="description" content="یک تجربهٔ کوچک برای غوغا" />
+    <title>RIOT</title>
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-label="RIOT">
+      <span class="loader-word">RIOT</span>
+      <span class="loader-rule" aria-hidden="true"></span>
+    </div>
+
+    <main id="experience" class="experience" aria-live="polite" aria-busy="true">
+      <div class="grain" aria-hidden="true"></div>
+      <section class="countdown-stage" id="countdownStage" aria-labelledby="countdownTitle">
+        <div class="countdown" aria-label="زمان باقی‌مانده">
+          <div class="time-unit"><span id="hours" class="time-value">۰۰۰</span><span class="time-label">ساعت</span></div>
+          <span class="time-separator" aria-hidden="true">:</span>
+          <div class="time-unit"><span id="minutes" class="time-value">۰۰</span><span class="time-label">دقیقه</span></div>
+          <span class="time-separator" aria-hidden="true">:</span>
+          <div class="time-unit"><span id="seconds" class="time-value">۰۰</span><span class="time-label">ثانیه</span></div>
+        </div>
+        <h1 id="countdownTitle">تا شروع یک غوغا</h1>
+      </section>
+
+      <section class="celebration-stage" id="celebrationStage" aria-hidden="true">
+        <div class="celebration-glow" aria-hidden="true"></div>
+        <span class="firework firework-one" aria-hidden="true"></span>
+        <span class="firework firework-two" aria-hidden="true"></span>
+        <span class="firework firework-three" aria-hidden="true"></span>
+        <h1>تولدت مبارک، غوغا</h1>
+        <div class="celebration-mark" aria-hidden="true">✳</div>
+      </section>
+
+      <section class="envelope-stage" id="envelopeStage" aria-hidden="true">
+        <button class="envelope-button" id="envelopeButton" type="button" aria-label="باز کردن نامه">
+          <span class="envelope" aria-hidden="true">
+            <span class="envelope-letter"></span>
+            <span class="envelope-back"></span>
+            <span class="envelope-flap"></span>
+            <span class="envelope-front"></span>
+            <span class="envelope-seal">✳</span>
+          </span>
+        </button>
+      </section>
+
+      <section class="letter-stage" id="letterStage" aria-hidden="true">
+        <article class="letter-card" id="letterCard" tabindex="-1" aria-label="نامه">
+          <div class="letter-rule" aria-hidden="true">✳</div>
+          <div class="letter-copy" id="letterCopy"></div>
+          <div class="letter-end" aria-hidden="true">♡</div>
+          <div class="letter-signature">RIOT</div>
+        </article>
+      </section>
+
+      <button class="music-control" id="musicControl" type="button" aria-label="پخش موسیقی" aria-pressed="false">
+        <span class="music-icon" aria-hidden="true">♫</span>
+        <span id="musicStatus">پخش موسیقی</span>
+      </button>
+      <audio id="backgroundMusic" preload="metadata" loop>
+      </audio>
+      <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
