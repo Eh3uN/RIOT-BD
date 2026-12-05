@@ -119,12 +119,6 @@ function startCelebration() {
   window.setTimeout(showEnvelope, reducedMotion ? 1200 : 7800);
 }
 
-$('previewButton').addEventListener('click', () => {
-  if (celebrationStarted) return;
-  window.clearInterval(countdownTimer);
-  startCelebration();
-});
-
 function updateMusicButton() {
   const playing = !audio.paused;
   musicControl.setAttribute('aria-pressed', String(playing));
